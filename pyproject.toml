@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ds389hound"
+version = "0.1.0"
+description = "BloodHound OpenGraph collector for 389 Directory Server"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ty Brewster", email = "ty@eon.security" }]
+keywords = ["bloodhound", "389ds", "ldap", "red-team", "opengraph"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+]
+dependencies = [
+    "ldap3 >= 2.9",
+]
+
+[project.optional-dependencies]
+validate = ["jsonschema >= 4.0"]
+dev = ["pytest >= 7.0", "jsonschema >= 4.0"]
+
+[project.scripts]
+ds389hound = "ds389hound.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/0xtb/ds389hound"
+
+[tool.setuptools.packages.find]
+include = ["ds389hound*"]
